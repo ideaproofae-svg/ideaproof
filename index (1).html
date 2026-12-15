@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IdeaProof - اختبر فكرتك قبل ما تصرف عليها</title>
+<meta name="description" content="IdeaProof: سجّل فكرتك، اتبع خطة تحقق من 8 خطوات، واحسب نقطة التعادل قبل ما تصرف مصاري.">
+<style>
+:root{--bg:#f4f6fb;--ink:#14213d;--muted:#56627f;--card:#fff;--line:#d3daea;--acc:#2f5bff;--accink:#fff;--mark:#ffe45c;--err:#b3261e;--ok:#0b7a43}
+@media (prefers-color-scheme:dark){:root{--bg:#0e1424;--ink:#eef1fa;--muted:#9aa5c4;--card:#171f36;--line:#2a3558;--acc:#7b97ff;--accink:#0e1424;--mark:#6b5800;--err:#ff8a80;--ok:#6fdc9c}}
+*{box-sizing:border-box}[hidden]{display:none!important}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Segoe UI",Tahoma,"Noto Naskh Arabic",sans-serif}
+body::before{content:"";position:fixed;inset:0;z-index:-1;opacity:.35;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:32px 32px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 20px;max-width:1040px;margin:auto;flex-wrap:wrap}
+.brand{font-weight:800;font-size:20px;letter-spacing:-.5px}.brand b{background:var(--mark);padding:0 6px;border-radius:3px}
+nav{display:flex;gap:16px;font-size:14px}nav a{color:var(--muted);text-decoration:none}nav a:hover{color:var(--ink)}
+.who{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--muted)}
+main{max-width:1040px;margin:auto;padding:12px 20px 40px}
+button{font:inherit;cursor:pointer;border:0;border-radius:8px;padding:10px 18px;background:var(--acc);color:var(--accink);font-weight:700}
+button.ghost{background:transparent;color:var(--ink);border:1px solid var(--line);font-weight:600;padding:6px 12px}
+button.ghost[aria-pressed=true]{background:var(--mark);border-color:var(--mark)}
+button:disabled{opacity:.55;cursor:wait}:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:36px;align-items:center;padding:36px 0}
+h1{font-size:clamp(30px,5.2vw,52px);line-height:1.25;margin:0 0 16px;font-weight:800}
+h2.t{font-size:26px;margin:0 0 6px}.sub{color:var(--muted);margin:0 0 20px}
+.lead{color:var(--muted);font-size:18px;max-width:34em;margin:0 0 24px}
+.sheet{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:22px 24px;box-shadow:6px 6px 0 var(--line);transform:rotate(-1.2deg)}
+.sheet h2{font-size:16px;margin:0 0 12px}.sheet ul{list-style:none;margin:0;padding:0}
+.sheet li{padding:10px 0;border-top:1px dashed var(--line);display:flex;gap:10px}.sheet li::before{content:"☐";color:var(--acc)}
+.note{font-size:13px;color:var(--muted);margin-top:14px}
+.block{padding:34px 0;border-top:1px solid var(--line)}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.c{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px}.c h3{margin:0 0 6px;font-size:17px}.c p{margin:0;color:var(--muted);font-size:14px}
+.c.step{border-inline-start:5px solid var(--acc);border-radius:4px}
+.price{max-width:420px}.price big{font-size:34px;font-weight:800}
+details.q{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin-bottom:8px}
+details.q summary{cursor:pointer;font-weight:600}details.q p{margin:8px 0 2px;color:var(--muted);font-size:14px}
+.tabs{display:flex;gap:8px;margin:6px 0 18px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:22px}.panel h2{margin:0 0 14px;font-size:20px}
+label{display:block;font-weight:600;font-size:14px;margin:12px 0 4px}
+input,textarea,select{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:9px 11px}
+textarea{min-height:92px;resize:vertical}
+.msg{font-size:14px;margin-top:10px;min-height:1.4em}.err{color:var(--err)}.ok{color:var(--ok)}
+.idea{border:1px solid var(--line);border-radius:8px;padding:14px;margin-bottom:12px;background:var(--bg)}
+.idea h3{margin:0 0 4px;font-size:17px}.idea p{margin:6px 0;color:var(--muted);font-size:14px;white-space:pre-wrap}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.tags span{font-size:12px;border:1px solid var(--line);border-radius:99px;padding:1px 10px}
+.row{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--muted);margin-top:8px}
+.tasks{margin-top:8px;font-size:14px}.tasks label{display:flex;gap:8px;font-weight:400;margin:6px 0;align-items:flex-start}.tasks input{width:auto;margin-top:5px}
+.tasks .d{font-weight:700;color:var(--acc);margin-top:10px}
+.calc{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+.out{margin-top:16px;border-top:1px dashed var(--line);padding-top:12px}.out div{display:flex;justify-content:space-between;padding:4px 0}.out b{direction:ltr}
+.banner{background:var(--mark);color:var(--ink);padding:12px 16px;border-radius:8px;margin:12px 0;font-weight:600}
+footer{max-width:1040px;margin:auto;padding:0 20px 50px;font-size:13px;color:var(--muted)}
+@media (prefers-color-scheme:dark){.banner{color:#fff}}
+@media (max-width:760px){.hero,.grid,.cards,.calc{grid-template-columns:1fr}.sheet{transform:none}nav{order:3;width:100%;justify-content:space-between}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">Idea<b>Proof</b></div>
+  <nav id="nav"><a href="#features">المميزات</a><a href="#how">كيف يشتغل</a><a href="#pricing">الأسعار</a><a href="#faq">أسئلة</a></nav>
+  <div class="who" id="who" hidden><span id="uname"></span><button class="ghost" id="logout">تسجيل خروج</button></div>
+</header>
+<main>
+<div id="pub">
+  <section class="hero">
+    <div>
+      <h1>اكتب فكرتك، ورتّبها قبل ما تصرف عليها أول ليرة</h1>
+      <p class="lead">سجّل دخول بحساب Google، واكتب فكرتك، واتبع خطة تحقق من 8 خطوات، واحسب نقطة التعادل بأرقامك. أفكارك بتنحفظ بحسابك وإنت بس بتشوفها.</p>
+      <button id="login">دخول بحساب Google</button>
+      <div class="msg err" id="loginMsg" role="alert"></div>
+    </div>
+    <aside class="sheet" aria-label="أسئلة الاختبار">
+      <h2>أسئلة لازم تجاوبها قبل ما تبدأ</h2>
+      <ul><li>مين الشخص الي رح يدفع، وبأي بلد؟</li><li>كم رأس المال الي فيك تبدأ فيه؟</li><li>مين بيبيع نفس الشي هلق؟</li><li>شو بيخليهم يختاروك؟</li></ul>
+      <p class="note">التحليل بالذكاء الاصطناعي لسا مو موصول.</p>
+    </aside>
+  </section>
+  <section class="block" id="features">
+    <h2 class="t">شو بتقدر تعمل هلق</h2><p class="sub">أدوات حقيقية وشغّالة، بدون وعود مبالغ فيها.</p>
+    <div class="cards">
+      <div class="c"><h3>سجّل أفكارك</h3><p>اسم، وصف، سوق، جمهور، ميزانية، وطريقة ربح. كل فكرة بتنحفظ بحسابك.</p></div>
+      <div class="c"><h3>خطة تحقق من 8 خطوات</h3><p>خطوات مرتبة على 24 ساعة و7 أيام و14 يوم و30 يوم، وبتعلّم عليها لما تخلصها.</p></div>
+      <div class="c"><h3>حاسبة نقطة التعادل</h3><p>دخّل السعر والتكاليف وعدد العملاء، وشوف الربح الشهري ومتى بترجع رأس مالك.</p></div>
+    </div>
+  </section>
+  <section class="block" id="how">
+    <h2 class="t">كيف يشتغل</h2><p class="sub">تلات خطوات.</p>
+    <div class="cards">
+      <div class="c step"><h3>1. سجّل دخول</h3><p>بحساب Google، بضغطة وحدة.</p></div>
+      <div class="c step"><h3>2. اكتب فكرتك</h3><p>عبّي الفورم واحفظها.</p></div>
+      <div class="c step"><h3>3. اختبرها بالواقع</h3><p>اتبع الخطة، وكلّم ناس حقيقيين، واحسب الأرقام.</p></div>
+    </div>
+  </section>
+  <section class="block" id="pricing">
+    <h2 class="t">الأسعار</h2>
+    <div class="c price"><h3>مجاني</h3><big>0$</big><p>كل الأدوات الحالية مجانية. ما في خطط مدفوعة هلق، وإذا انضافت رح ننبهك قبلها.</p></div>
+  </section>
+  <section class="block" id="faq">
+    <h2 class="t">أسئلة شائعة</h2>
+    <details class="q"><summary>هل الموقع بيحلل فكرتي بالذكاء الاصطناعي؟</summary><p>لا، لسا. هالنسخة بتنظّم فكرتك وبتعطيك خطة وحاسبة. ما في أبحاث ولا منافسين ولا أرقام سوق مولّدة.</p></details>
+    <details class="q"><summary>مين بيشوف أفكاري؟</summary><p>إنت بس. قواعد قاعدة البيانات بتسمح لكل حساب يقرا أفكاره هو.</p></details>
+    <details class="q"><summary>هل نتائج الحاسبة مضمونة؟</summary><p>لا. هي حساب بسيط من الأرقام الي بتدخلها، ومو توقع للمستقبل.</p></details>
+  </section>
+</div>
+
+<section id="appview" hidden>
+  <div class="tabs"><button class="ghost" id="t1" aria-pressed="true">أفكاري</button><button class="ghost" id="t2" aria-pressed="false">حاسبة التعادل</button></div>
+  <div class="grid" id="pIdeas">
+    <div class="panel">
+      <h2>فكرة جديدة</h2>
+      <form id="f">
+        <label for="name">اسم الفكرة</label><input id="name" name="name" required maxlength="80">
+        <label for="desc">وصف الفكرة</label><textarea id="desc" name="desc" required maxlength="1500"></textarea>
+        <label for="market">الدولة والسوق المستهدف</label><input id="market" name="market" maxlength="120">
+        <label for="audience">الجمهور المستهدف</label><input id="audience" name="audience" maxlength="160">
+        <label for="budget">الميزانية المتاحة للبداية</label><input id="budget" name="budget" maxlength="60">
+        <label for="category">نوع المشروع</label>
+        <select id="category" name="category"><option>تجارة إلكترونية</option><option>خدمات</option><option>تطبيق أو برنامج</option><option>طعام ومشروبات</option><option>تعليم</option><option>تصميم وفن</option><option>غير ذلك</option></select>
+        <label for="model">طريقة الربح</label>
+        <select id="model" name="model"><option>بيع منتجات</option><option>اشتراك شهري</option><option>خدمات حسب الطلب</option><option>عمولة</option><option>إعلانات</option><option>لسا ما قررت</option></select>
+        <p><button type="submit" id="save">حفظ الفكرة</button></p>
+        <div class="msg" id="saveMsg" role="status"></div>
+      </form>
+    </div>
+    <div class="panel"><h2>أفكاري المحفوظة</h2><div id="list"><p class="note">جاري التحميل...</p></div></div>
+  </div>
+  <div class="panel" id="pCalc" hidden style="max-width:640px">
+    <h2>حاسبة نقطة التعادل</h2>
+    <div class="calc">
+      <div><label for="cP">سعر البيع للوحدة</label><input id="cP" type="number" min="0" step="any"></div>
+      <div><label for="cV">تكلفة الوحدة الواحدة</label><input id="cV" type="number" min="0" step="any"></div>
+      <div><label for="cF">مصاريف ثابتة بالشهر</label><input id="cF" type="number" min="0" step="any"></div>
+      <div><label for="cU">عدد الوحدات المباعة بالشهر</label><input id="cU" type="number" min="0" step="any"></div>
+      <div><label for="cS">رأس المال الي رح تبدأ فيه</label><input id="cS" type="number" min="0" step="any"></div>
+    </div>
+    <div class="out" id="cOut" aria-live="polite"></div>
+    <p class="note">حساب بسيط من أرقامك. مو توقع، وما بيشمل ضرائب ولا رسوم.</p>
+  </div>
+</section>
+</main>
+<footer>
+  <details class="q"><summary>سياسة الخصوصية (نص مبسّط)</summary><p>بنخزّن اسمك وإيميلك من حساب Google عن طريق Firebase Authentication، والأفكار الي بتكتبها بقاعدة Firestore. ما بنشاركها مع حدا. بتقدر تحذف أي فكرة بزر الحذف. لحذف حسابك كله تواصل مع صاحب الموقع. هاد نص مبسّط ومو استشارة قانونية.</p></details>
+  <details class="q"><summary>شروط الاستخدام (نص مبسّط)</summary><p>الموقع أداة تنظيم وتخطيط، وما بيضمن نجاح أي مشروع. الأرقام الي بتطلع من الحاسبة مبنية على مدخلاتك. قراراتك المالية مسؤوليتك.</p></details>
+  IdeaProof
+</footer>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getAuth, GoogleAuthProvider, signInWithPopup, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { getFirestore, collection, addDoc, deleteDoc, updateDoc, doc, onSnapshot, query, orderBy, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyBVcm01iHdj0zkkLAQ2S_HjYmyIRFgf-I0",
+  authDomain: "ideaproof-80784.firebaseapp.com",
+  projectId: "ideaproof-80784",
+  storageBucket: "ideaproof-80784.firebasestorage.app",
+  messagingSenderId: "1025433637893",
+  appId: "1:1025433637893:web:d2a3b8d900f9c0a6e7386c"
+};
+const TASKS = [
+  ["خلال 24 ساعة", "اكتب المشكلة بجملة وحدة، ومين الشخص الي عندو هالمشكلة."],
+  ["خلال 24 ساعة", "اعمل لستة بـ 5 منافسين أو بدائل، واكتب سعر كل واحد."],
+  ["خلال 7 أيام", "كلّم 5 أشخاص من جمهورك، واسألهم كيف بحلوا المشكلة هلق."],
+  ["خلال 7 أيام", "جهّز صفحة أو منشور بسيط بيشرح العرض وسعره."],
+  ["خلال 14 يوم", "اعرض الفكرة على 20 شخص عالأقل، واكتب كم واحد أبدى اهتمام."],
+  ["خلال 14 يوم", "اسأل 3 منهم إذا بيدفعوا مقدّم أو بيحجزوا فعلاً."],
+  ["خلال 30 يوم", "قارن النتائج بالتكاليف، واحسب نقطة التعادل بالحاسبة."],
+  ["خلال 30 يوم", "قرّر: كمّل، عدّل الفكرة، أو وقّف."]
+];
+const $ = s => document.querySelector(s);
+const setMsg = (s, t, cls = "") => { const e = $(s); e.textContent = t; e.className = "msg " + cls; };
+const app = initializeApp(firebaseConfig), auth = getAuth(app), db = getFirestore(app);
+let unsub = null; const openIds = new Set();
+
+$("#login").onclick = async () => {
+  setMsg("#loginMsg", "");
+  try { await signInWithPopup(auth, new GoogleAuthProvider()); }
+  catch (e) {
+    const m = {"auth/popup-closed-by-user":"سكرت نافذة تسجيل الدخول. جرّب مرة ثانية.","auth/unauthorized-domain":"رابط الموقع مو مضاف بـ Authorized domains بفايربيس.","auth/operation-not-allowed":"تسجيل الدخول بـ Google مو مفعّل بفايربيس.","auth/popup-blocked":"المتصفح حجب النافذة. اسمح بالنوافذ المنبثقة وجرّب مرة ثانية."};
+    setMsg("#loginMsg", m[e.code] || "ما زبط تسجيل الدخول (" + e.code + ").", "err");
+  }
+};
+$("#logout").onclick = () => signOut(auth);
+
+function tab(n) {
+  $("#pIdeas").hidden = n !== 1; $("#pCalc").hidden = n !== 2;
+  $("#t1").setAttribute("aria-pressed", n === 1); $("#t2").setAttribute("aria-pressed", n === 2);
+}
+$("#t1").onclick = () => tab(1); $("#t2").onclick = () => tab(2);
+
+onAuthStateChanged(auth, user => {
+  if (unsub) { unsub(); unsub = null; }
+  $("#pub").hidden = !!user; $("#nav").hidden = !!user;
+  $("#appview").hidden = !user; $("#who").hidden = !user;
+  if (!user) return;
+  tab(1);
+  $("#uname").textContent = user.displayName || user.email || "";
+  const q = query(collection(db, "users", user.uid, "ideas"), orderBy("createdAt", "desc"));
+  unsub = onSnapshot(q, snap => render(user.uid, snap.docs),
+    () => { $("#list").textContent = "ما قدرنا نقرا أفكارك. تأكد إنك أنشأت Firestore ونسخت القواعد."; });
+});
+
+function render(uid, docs) {
+  const box = $("#list"); box.textContent = "";
+  if (!docs.length) { const p = document.createElement("p"); p.className = "note"; p.textContent = "ما عندك أفكار محفوظة. اكتب أول فكرة من الفورم."; box.append(p); return; }
+  for (const d of docs) {
+    const x = d.data(), done = Array.isArray(x.done) ? x.done : [];
+    const el = document.createElement("article"); el.className = "idea";
+    const h = document.createElement("h3"); h.textContent = x.name || "";
+    const p = document.createElement("p"); p.textContent = x.desc || "";
+    const tags = document.createElement("div"); tags.className = "tags";
+    for (const t of [x.category, x.model, x.market, x.audience, x.budget && ("ميزانية: " + x.budget)]) if (t) { const s = document.createElement("span"); s.textContent = t; tags.append(s); }
+    const det = document.createElement("details"); det.open = openIds.has(d.id);
+    det.ontoggle = () => det.open ? openIds.add(d.id) : openIds.delete(d.id);
+    const sum = document.createElement("summary"); sum.textContent = "خطة التحقق (" + done.length + " من " + TASKS.length + ")";
+    const tasks = document.createElement("div"); tasks.className = "tasks";
+    let last = "";
+    TASKS.forEach((t, i) => {
+      if (t[0] !== last) { last = t[0]; const dd = document.createElement("div"); dd.className = "d"; dd.textContent = last; tasks.append(dd); }
+      const lb = document.createElement("label"), cb = document.createElement("input"); cb.type = "checkbox"; cb.checked = done.includes(i);
+      cb.onchange = async () => {
+        const next = cb.checked ? [...new Set([...done, i])] : done.filter(k => k !== i);
+        try { await updateDoc(doc(db, "users", uid, "ideas", d.id), { done: next }); } catch { cb.checked = !cb.checked; alert("ما انحفظ التعديل. جرّب مرة ثانية."); }
+      };
+      const sp = document.createElement("span"); sp.textContent = t[1]; lb.append(cb, sp); tasks.append(lb);
+    });
+    det.append(sum, tasks);
+    const row = document.createElement("div"); row.className = "row";
+    const date = document.createElement("span"); date.textContent = x.createdAt ? x.createdAt.toDate().toLocaleDateString("ar") : "الآن";
+    const del = document.createElement("button"); del.className = "ghost"; del.textContent = "حذف";
+    del.onclick = async () => {
+      if (!confirm("بدك تحذف هالفكرة نهائياً؟")) return;
+      try { await deleteDoc(doc(db, "users", uid, "ideas", d.id)); } catch { alert("ما انحذفت الفكرة. جرّب مرة ثانية."); }
+    };
+    row.append(date, del); el.append(h, p, tags, det, row); box.append(el);
+  }
+}
+
+$("#f").onsubmit = async e => {
+  e.preventDefault();
+  const u = auth.currentUser; if (!u) return;
+  const btn = $("#save"); btn.disabled = true; setMsg("#saveMsg", "");
+  const data = Object.fromEntries(new FormData(e.target)); data.createdAt = serverTimestamp(); data.done = [];
+  try { await addDoc(collection(db, "users", u.uid, "ideas"), data); e.target.reset(); setMsg("#saveMsg", "انحفظت الفكرة.", "ok"); }
+  catch { setMsg("#saveMsg", "ما انحفظت. تأكد إنك أنشأت Firestore ونسخت القواعد.", "err"); }
+  btn.disabled = false;
+};
+
+const num = id => parseFloat($(id).value) || 0, fmt = v => v.toLocaleString("en-US", { maximumFractionDigits: 1 });
+function calc() {
+  const p = num("#cP"), v = num("#cV"), f = num("#cF"), u = num("#cU"), s = num("#cS");
+  const m = p - v, profit = m * u - f, out = $("#cOut"); out.textContent = "";
+  if (!p) return;
+  const line = (a, b) => { const r = document.createElement("div"), x = document.createElement("span"), y = document.createElement("b"); x.textContent = a; y.textContent = b; r.append(x, y); out.append(r); };
+  line("ربح الوحدة الواحدة", fmt(m));
+  line("الربح الشهري", fmt(profit));
+  line("نقطة التعادل", m > 0 ? fmt(Math.ceil(f / m)) + " وحدة بالشهر" : "ما في تعادل: السعر أقل من التكلفة");
+  if (s > 0) line("استرجاع رأس المال", profit > 0 ? fmt(s / profit) + " شهر" : "ما بيرجع بهالأرقام");
+}
+document.querySelectorAll("#pCalc input").forEach(i => i.oninput = calc);
+</script>
+</body>
+</html>
