@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IdeaProof - اختبر فكرتك قبل ما تصرف عليها</title>
+<meta name="description" content="سجّل فكرتك التجارية بتفاصيلها واحفظها بحسابك. IdeaProof بيساعدك تجهّز فكرتك للاختبار قبل ما تصرف مصاري.">
+<style>
+:root{--bg:#f4f6fb;--ink:#14213d;--muted:#56627f;--card:#fff;--line:#d3daea;--acc:#2f5bff;--accink:#fff;--mark:#ffe45c;--err:#b3261e;--ok:#0b7a43}
+@media (prefers-color-scheme:dark){:root{--bg:#0e1424;--ink:#eef1fa;--muted:#9aa5c4;--card:#171f36;--line:#2a3558;--acc:#7b97ff;--accink:#0e1424;--mark:#6b5800;--err:#ff8a80;--ok:#6fdc9c}}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Segoe UI",Tahoma,"Noto Naskh Arabic",sans-serif}
+body::before{content:"";position:fixed;inset:0;z-index:-1;opacity:.35;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:32px 32px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 20px;max-width:1040px;margin:auto}
+.brand{font-weight:800;font-size:20px;letter-spacing:-.5px}
+.brand b{background:var(--mark);padding:0 6px;border-radius:3px}
+.who{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--muted)}
+main{max-width:1040px;margin:auto;padding:12px 20px 60px}
+button{font:inherit;cursor:pointer;border:0;border-radius:8px;padding:10px 18px;background:var(--acc);color:var(--accink);font-weight:700}
+button.ghost{background:transparent;color:var(--ink);border:1px solid var(--line);font-weight:600;padding:6px 12px}
+button:disabled{opacity:.55;cursor:wait}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:36px;align-items:center;padding:36px 0}
+h1{font-size:clamp(30px,5.2vw,52px);line-height:1.25;margin:0 0 16px;font-weight:800}
+.lead{color:var(--muted);font-size:18px;max-width:34em;margin:0 0 24px}
+.sheet{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:22px 24px;box-shadow:6px 6px 0 var(--line);transform:rotate(-1.2deg)}
+.sheet h2{font-size:16px;margin:0 0 12px}
+.sheet ul{list-style:none;margin:0;padding:0}
+.sheet li{padding:10px 0;border-top:1px dashed var(--line);display:flex;gap:10px}
+.sheet li::before{content:"☐";color:var(--acc)}
+.note{font-size:13px;color:var(--muted);margin-top:14px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:22px}
+.panel h2{margin:0 0 14px;font-size:20px}
+label{display:block;font-weight:600;font-size:14px;margin:12px 0 4px}
+input,textarea,select{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:9px 11px}
+textarea{min-height:92px;resize:vertical}
+.msg{font-size:14px;margin-top:10px;min-height:1.4em}
+.err{color:var(--err)}.ok{color:var(--ok)}
+.idea{border:1px solid var(--line);border-radius:8px;padding:14px;margin-bottom:12px;background:var(--bg)}
+.idea h3{margin:0 0 4px;font-size:17px}
+.idea p{margin:6px 0;color:var(--muted);font-size:14px;white-space:pre-wrap}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.tags span{font-size:12px;border:1px solid var(--line);border-radius:99px;padding:1px 10px}
+.row{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--muted)}
+.banner{background:var(--mark);color:var(--ink);padding:12px 16px;border-radius:8px;margin:12px 0;font-weight:600}
+@media (prefers-color-scheme:dark){.banner{color:#fff}}
+@media (max-width:760px){.hero,.grid{grid-template-columns:1fr}.sheet{transform:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">Idea<b>Proof</b></div>
+  <div class="who" id="who" hidden><span id="uname"></span><button class="ghost" id="logout">تسجيل خروج</button></div>
+</header>
+<main>
+  <div class="banner" id="cfgWarn" hidden>إعدادات Firebase ناقصة بالملف. تسجيل الدخول ما رح يشتغل لحد ما تنحط.</div>
+
+  <section class="hero" id="landing">
+    <div>
+      <h1>اكتب فكرتك، ورتّبها قبل ما تصرف عليها أول ليرة</h1>
+      <p class="lead">سجّل دخول بحساب Google، واكتب فكرتك بتفاصيلها: مين بدو يشتريها، كم عندك ميزانية، وبأي سوق. كل أفكارك بتنحفظ بحسابك وبس إنت بتشوفها.</p>
+      <button id="login">دخول بحساب Google</button>
+      <div class="msg err" id="loginMsg" role="alert"></div>
+    </div>
+    <aside class="sheet" aria-label="أسئلة الاختبار">
+      <h2>أسئلة لازم تجاوبها قبل ما تبدأ</h2>
+      <ul>
+        <li>مين الشخص الي رح يدفع، وبأي بلد؟</li>
+        <li>كم رأس المال الي فيك تبدأ فيه؟</li>
+        <li>مين بيبيع نفس الشي هلق؟</li>
+        <li>شو بيخليهم يختاروك؟</li>
+      </ul>
+      <p class="note">هالنسخة بتحفظ أفكارك وبتنظمها. التحليل بالذكاء الاصطناعي لسا مو موصول.</p>
+    </aside>
+  </section>
+
+  <section class="grid" id="appview" hidden>
+    <div class="panel">
+      <h2>فكرة جديدة</h2>
+      <form id="f">
+        <label for="name">اسم الفكرة</label>
+        <input id="name" name="name" required maxlength="80">
+        <label for="desc">وصف الفكرة</label>
+        <textarea id="desc" name="desc" required maxlength="1500"></textarea>
+        <label for="market">الدولة والسوق المستهدف</label>
+        <input id="market" name="market" maxlength="120">
+        <label for="audience">الجمهور المستهدف</label>
+        <input id="audience" name="audience" maxlength="160">
+        <label for="budget">الميزانية المتاحة للبداية</label>
+        <input id="budget" name="budget" maxlength="60">
+        <label for="category">نوع المشروع</label>
+        <select id="category" name="category"><option>تجارة إلكترونية</option><option>خدمات</option><option>تطبيق أو برنامج</option><option>طعام ومشروبات</option><option>تعليم</option><option>تصميم وفن</option><option>غير ذلك</option></select>
+        <label for="model">طريقة الربح</label>
+        <select id="model" name="model"><option>بيع منتجات</option><option>اشتراك شهري</option><option>خدمات حسب الطلب</option><option>عمولة</option><option>إعلانات</option><option>لسا ما قررت</option></select>
+        <p><button type="submit" id="save">حفظ الفكرة</button></p>
+        <div class="msg" id="saveMsg" role="status"></div>
+      </form>
+    </div>
+    <div class="panel">
+      <h2>أفكاري المحفوظة</h2>
+      <div id="list"><p class="note">جاري التحميل...</p></div>
+    </div>
+  </section>
+</main>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getAuth, GoogleAuthProvider, signInWithPopup, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { getFirestore, collection, addDoc, deleteDoc, doc, onSnapshot, query, orderBy, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyBVcm01iHdj0zkkLAQ2S_HjYmyIRFgf-I0",
+  authDomain: "ideaproof-80784.firebaseapp.com",
+  projectId: "ideaproof-80784",
+  storageBucket: "ideaproof-80784.firebasestorage.app",
+  messagingSenderId: "1025433637893",
+  appId: "1:1025433637893:web:d2a3b8d900f9c0a6e7386c"
+};
+
+const $ = s => document.querySelector(s);
+const setMsg = (s, t, cls = "") => { const e = $(s); e.textContent = t; e.className = "msg " + cls; };
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+let unsub = null;
+
+$("#login").onclick = async () => {
+  setMsg("#loginMsg", "");
+  try { await signInWithPopup(auth, new GoogleAuthProvider()); }
+  catch (e) {
+    const m = {
+      "auth/popup-closed-by-user": "سكرت نافذة تسجيل الدخول. جرّب مرة ثانية.",
+      "auth/unauthorized-domain": "رابط الموقع مو مضاف بـ Authorized domains بفايربيس.",
+      "auth/operation-not-allowed": "تسجيل الدخول بـ Google مو مفعّل بفايربيس.",
+      "auth/popup-blocked": "المتصفح حجب النافذة. اسمح بالنوافذ المنبثقة وجرّب مرة ثانية."
+    };
+    setMsg("#loginMsg", m[e.code] || "ما زبط تسجيل الدخول (" + e.code + ").", "err");
+  }
+};
+$("#logout").onclick = () => signOut(auth);
+
+onAuthStateChanged(auth, user => {
+  if (unsub) { unsub(); unsub = null; }
+  $("#landing").hidden = !!user;
+  $("#appview").hidden = !user;
+  $("#who").hidden = !user;
+  if (!user) return;
+  $("#uname").textContent = user.displayName || user.email || "";
+  const q = query(collection(db, "users", user.uid, "ideas"), orderBy("createdAt", "desc"));
+  unsub = onSnapshot(q, snap => render(user.uid, snap.docs),
+    () => { $("#list").textContent = "ما قدرنا نقرا أفكارك. تأكد إنك أنشأت Firestore ونسخت القواعد."; });
+});
+
+function render(uid, docs) {
+  const box = $("#list");
+  box.textContent = "";
+  if (!docs.length) { const p = document.createElement("p"); p.className = "note"; p.textContent = "ما عندك أفكار محفوظة. اكتب أول فكرة من الفورم."; box.append(p); return; }
+  for (const d of docs) {
+    const x = d.data(), el = document.createElement("article");
+    el.className = "idea";
+    const h = document.createElement("h3"); h.textContent = x.name || "";
+    const p = document.createElement("p"); p.textContent = x.desc || "";
+    const tags = document.createElement("div"); tags.className = "tags";
+    for (const t of [x.category, x.model, x.market, x.audience, x.budget && ("ميزانية: " + x.budget)]) {
+      if (t) { const s = document.createElement("span"); s.textContent = t; tags.append(s); }
+    }
+    const row = document.createElement("div"); row.className = "row";
+    const date = document.createElement("span");
+    date.textContent = (x.createdAt ? x.createdAt.toDate().toLocaleDateString("ar") : "الآن") + " - محفوظة، بدون تحليل";
+    const del = document.createElement("button"); del.className = "ghost"; del.textContent = "حذف";
+    del.onclick = async () => {
+      if (!confirm("بدك تحذف هالفكرة نهائياً؟")) return;
+      try { await deleteDoc(doc(db, "users", uid, "ideas", d.id)); } catch { alert("ما انحذفت الفكرة. جرّب مرة ثانية."); }
+    };
+    row.append(date, del);
+    el.append(h, p, tags, row);
+    box.append(el);
+  }
+}
+
+$("#f").onsubmit = async e => {
+  e.preventDefault();
+  const u = auth.currentUser; if (!u) return;
+  const btn = $("#save"); btn.disabled = true; setMsg("#saveMsg", "");
+  const data = Object.fromEntries(new FormData(e.target));
+  data.createdAt = serverTimestamp();
+  try {
+    await addDoc(collection(db, "users", u.uid, "ideas"), data);
+    e.target.reset(); setMsg("#saveMsg", "انحفظت الفكرة.", "ok");
+  } catch { setMsg("#saveMsg", "ما انحفظت. تأكد إنك أنشأت Firestore ونسخت القواعد.", "err"); }
+  btn.disabled = false;
+};
+</script>
+</body>
+</html>
